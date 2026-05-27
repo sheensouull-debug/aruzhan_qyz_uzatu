@@ -223,6 +223,26 @@ footer{
   }
 
 }
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: white;
+  padding: 14px 22px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  opacity: 0;
+  transition: 0.4s;
+  font-size: 14px;
+  border: 1px solid #f0d6db;
+  z-index: 9999;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
 
 </style>
   </head>
@@ -324,21 +344,28 @@ function sendForm(){
   formData.append("count", count);
 
   fetch("https://script.google.com/macros/s/AKfycbxsq3H2FLPKogjCCh5LaRh3DbOWGDSytIFhOGHulnRier8-Y5sX24UvdLL_AmAZqTHx/exec", {
-  method: "POST",
-  body: formData
-})
-.then(res => res.text())
-.then(data => {
-  console.log("SUCCESS:", data);
-  alert("OK: " + data);
-})
-.catch(err => {
-  console.log("ERROR:", err);
-  alert("ERROR");
-});
+    method: "POST",
+    body: formData
+  })
+  .then(() => {
+    showToast("✔ Жіберілді! Рахмет 🤍");
+  })
+  .catch(err => {
+    console.log(err);
+    showToast("❌ Қате шықты");
+  });
+}
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.innerText = message;
+  toast.classList.add("show");
+
+  setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2500);
 }
 
 </script>
-
+<div id="toast" class="toast"></div>
   </body>
 </html>
